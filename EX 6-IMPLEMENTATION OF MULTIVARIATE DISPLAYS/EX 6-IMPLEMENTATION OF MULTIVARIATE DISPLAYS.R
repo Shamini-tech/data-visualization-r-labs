@@ -1,4 +1,4 @@
-install.packages(c("GGally", "ggplot2", "lattice"))
+# Run once if needed: install.packages(c("GGally", "ggplot2", "lattice"))
 library(GGally)
 library(ggplot2)
 library(lattice)
@@ -6,9 +6,9 @@ retail <- read.csv("6.retail_business.csv")
 str(retail)
 ggparcoord(
   data = retail,
-  columns = c("Sales", "Profit"),
+  columns = match(c("Sales", "Profit"), names(retail)),
   groupColumn = "Customer_Segment",
-  scale = "standardize",
+  scale = "std",
   alphaLines = 0.4
 ) +
   ggtitle("Parallel Coordinates: Sales vs Profit by Segment") +

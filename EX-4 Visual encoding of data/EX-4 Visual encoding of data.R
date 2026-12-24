@@ -9,7 +9,7 @@ accidents$Accident_Type <- as.factor(accidents$Accident_Type)
 # Convert Severity to ordered factor
 accidents$Severity <- factor(
   accidents$Severity,
-  levels = c("Minor", "Serious", "Fatal"),
+  levels = c("Minor", "Major", "Fatal"),
   ordered = TRUE
 )
 
@@ -30,10 +30,11 @@ ggplot(acc_freq, aes(x = Location, y = Frequency)) +
       size = Frequency,
       shape = Accident_Type
     ),
-    alpha = 0.7
+    alpha = 0.7,
+    position = position_dodge(width = 0.6)
   ) +
   scale_color_manual(
-    values = c("Minor" = "yellow", "Serious" = "orange", "Fatal" = "red")
+    values = c("Minor" = "yellow", "Major" = "orange", "Fatal" = "red")
   ) +
   scale_size_continuous(range = c(3, 10)) +
   labs(

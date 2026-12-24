@@ -1,154 +1,112 @@
-Lab Experiments – Data Visualization and Multivariate Analysis
-Author
+# Data Visualization Lab: R and Power BI
 
-Roll Number: 23BAD109
+Seven exercises in data visualization and multivariate analysis, using student, e-commerce, healthcare, road accident, retail and social media sample datasets.
 
-This repository contains all lab exercises from Experiment 1 to Experiment 7 covering data visualization, multivariate analysis, and over-plotting reduction techniques in R.
+**Tools:** R, ggplot2, dplyr, lubridate, GGally, hexbin, Power BI
 
-Experiment 1 – Implementation of Data Charts
+| # | Exercise | Techniques |
+|---|----------|------------|
+| 1 | [Data charts](#1-data-charts) | Bar, line, pie |
+| 2 | [Visualization techniques](#2-visualization-techniques) | Histogram, box plot, heatmap |
+| 3 | [Multivariate patterns](#3-multivariate-patterns) | Scatter plot matrix, correlation |
+| 4 | [Visual encoding](#4-visual-encoding) | Colour, size, shape |
+| 5 | [Dashboard design](#5-dashboard-design) | KPI cards, slicers, bar chart |
+| 6 | [Multivariate displays](#6-multivariate-displays) | Parallel coordinates, bubble, trellis |
+| 7 | [Over-plotting reduction](#7-over-plotting-reduction) | Alpha blending, jitter, hexbin |
 
-Objective: Create and analyze various data charts for visualizing student performance.
+---
 
-Scenario: Dataset contains student scores from internal tests and final grades. Visualization enables pattern recognition and grade distribution analysis.
+## 1. Data charts
 
-Tools Used: R, ggplot2, dplyr
+Student performance across five subjects and two internal tests.
 
-In-Lab Tasks Performed:
+| Subject averages | Test trend |
+|---|---|
+| ![Subject averages](images/ex1-subject-average.png) | ![Test trend](images/ex1-test-trend.png) |
 
-Bar chart: Subject-wise average internal marks
+![Grade distribution](images/ex1-grade-distribution.png)
 
-Line chart: Performance trend across internal tests
+- Python had the highest average internal mark (70.2) and DAA the lowest (60.9).
+- The average fell from 66.4 in Test 1 to 64.5 in Test 2.
+- B was the most common grade (16 of 50 records).
 
-Pie chart: Grade distribution
+## 2. Visualization techniques
 
-Outcome: Identified subject-wise performance patterns, trends between internal tests, and grade distribution.
+100 e-commerce transactions.
 
-Repository Link: EX 1 – Data Charts
+| Histogram | Box plot |
+|---|---|
+| ![Histogram](images/ex2-histogram.png) | ![Box plot](images/ex2-boxplot.png) |
 
-Experiment 2 – Implementation of Data Visualization Techniques
+![Monthly sales heatmap](images/ex2-heatmap.png)
 
-Objective: Apply various visualization techniques to analyze e-commerce transactions.
+- The median transaction amount was about 2,849.
+- April looks weak only because the data stops on 9 April.
 
-Scenario: Dataset contains transaction amounts and dates. Visualization highlights distribution and monthly trends.
+## 3. Multivariate patterns
 
-Tools Used: R, ggplot2, dplyr, lubridate
+Relationships between age, BMI, glucose level and blood pressure.
 
-In-Lab Tasks Performed:
+![Scatter plot matrix](images/ex3-scatter-matrix.png)
 
-Histogram: Distribution of transaction amounts
+- All overall correlations are weak (below 0.3 in size). The strongest is between glucose level and blood pressure (0.26).
 
-Boxplot: Identify outliers and spread
+## 4. Visual encoding
 
-Heatmap: Monthly sales intensity
+Accident records encoded by location, severity (colour), frequency (size) and type (shape).
 
-Outcome: Enabled understanding of transaction patterns, outliers, and sales trends across months.
+![Accident severity and frequency](images/ex4-accidents.png)
 
-Repository Link: EX 2 – Data Visualization Techniques
+- City Road had the most accidents (20 of 50).
 
-Experiment 3 – Designing Multivariate Patterns
+## 5. Dashboard design
 
-Objective: Explore and visualize relationships among multiple health indicators.
+A Power BI dashboard with attendance and performance cards, semester and department slicers, and a count of grades by subject.
 
-Scenario: Dataset contains Age, BMI, Glucose Level, and Blood Pressure.
+![Power BI dashboard](images/ex5-powerbi-dashboard.png)
 
-Tools Used: R, ggplot2, GGally, dplyr
+## 6. Multivariate displays
 
-In-Lab Tasks Performed:
+Sales and profit for 50 retail orders.
 
-Created Age_Group variable
+![Parallel coordinates](images/ex6-parallel.png)
 
-Scatter plot matrix for multivariate visualization
+| Bubble chart | Trellis display |
+|---|---|
+| ![Bubble chart](images/ex6-bubble.png) | ![Trellis display](images/ex6-trellis.png) |
 
-Correlation matrix for numeric indicators
+- 13 of the 50 orders made a loss.
+- Sales and profit show almost no correlation, so higher sales did not mean higher profit.
+- The West region had the highest total profit.
 
-Outcome: Revealed relationships among health indicators and differences across age groups.
+## 7. Over-plotting reduction
 
-Repository Link: EX 3 – Designing Multivariate Patterns
+Likes against comments for 100 social media posts.
 
-Experiment 4 – Visual Encoding of Data
+| Raw plot | Alpha blending |
+|---|---|
+| ![Raw plot](images/ex7-raw.png) | ![Alpha blending](images/ex7-alpha.png) |
+| **Jittering** | **Hexbin** |
+| ![Jittering](images/ex7-jitter.png) | ![Hexbin](images/ex7-hexbin.png) |
 
-Objective: Apply visual encoding techniques to traffic accident data.
+- With only 100 points there is little overlap, so this mainly demonstrates the techniques. Their benefit grows with larger datasets.
 
-Scenario: Dataset contains Accident Type, Severity, and Location.
+---
 
-Tools Used: R, ggplot2
+## How to run
 
-In-Lab Tasks Performed:
+1. Install the packages (run once in R):
 
-Encoded Severity using color
+   ```r
+   install.packages(c("ggplot2", "dplyr", "lubridate", "GGally", "hexbin"))
+   ```
 
-Encoded Frequency using point size
+2. Open an exercise's `.R` file in RStudio.
+3. Choose **Session → Set Working Directory → To Source File Location**.
+4. Run the script.
 
-Encoded Accident Type using shape
+The Power BI file is in the Exercise 5 folder (`.pbix`).
 
-Outcome: Quickly identified high-risk locations, severity patterns, and accident types.
+## Author
 
-Repository Link: EX 4 – Visual Encoding of Data
-
-Experiment 5 – Interactive Dashboard Design using Power BI
-
-Objective: Design an interactive dashboard for monitoring key academic and operational metrics.
-
-Scenario: AI-based Smart Campus System tracks attendance, performance, and resource utilization.
-
-Tools Used: Microsoft Power BI, campus dataset
-
-In-Lab Tasks Performed:
-
-KPI cards for attendance and performance
-
-Filters by department and semester
-
-Linked views and drill-down analysis
-
-Outcome: Enabled administrators to monitor metrics, analyze trends, and make data-driven decisions.
-
-Repository Link: EX 5 – Dashboard Design
-
-Experiment 6 – Implementation of Multivariate Displays
-
-Objective: Visualize and analyze relationships among Sales, Profit, Customer Segment, and Region.
-
-Scenario: Adventure Works retail dataset requires pattern discovery and segment-wise analysis.
-
-Tools Used: R, GGally, ggplot2, lattice
-
-In-Lab Tasks Performed:
-
-Parallel coordinates plot for Sales vs Profit by Customer Segment
-
-Bubble chart with size = Sales, color = Region
-
-Trellis display of Sales vs Profit by Region
-
-Outcome: Revealed trends and patterns across segments and regions for data-driven decision-making.
-
-Repository Link: EX 6 – Multivariate Displays
-
-Experiment 7 – Over-Plotting Reduction Techniques in R
-
-Objective: Reduce visual clutter in large-scale datasets for better clarity.
-
-Scenario: Social media analytics dataset contains Likes, Comments, Shares, Post Reach, and Engagement. Large datasets caused over-plotting in scatter plots.
-
-Tools Used: R, hexbin package
-
-Techniques Implemented:
-
-Alpha Blending: Reduced opacity to reveal dense regions
-
-Jittering: Added noise to prevent overlap
-
-Hexbin Aggregation: Represented density via hexagonal bins
-
-Outcome: Over-plotting reduction allowed accurate interpretation and visualization of engagement patterns.
-
-Files Included:
-
-overplotting_lab.R – R script
-
-7.social_media_interactions.csv – Dataset
-
-README.md – Experiment documentation
-
-Repository Link: EX 7 – Over-Plotting Reduction
+**Shamini S**, B.Tech Artificial Intelligence and Data Science, Kumaraguru College of Technology

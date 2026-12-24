@@ -3,11 +3,10 @@ library(ggplot2)
 library(GGally)
 library(dplyr)
 # Read healthcare dataset
-health_data <- read.csv("3.healthcare_data (1).csv")
+health_data <- read.csv("3.healthcare_data.csv")
 # View first few rows
 head(health_data)
 health_data <- health_data %>%
-  health_data <- health_data %>%
   mutate(Age_Group = cut(
     Age,
     breaks = c(0, 30, 45, 60, 100),
